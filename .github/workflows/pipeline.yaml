@@ -28,7 +28,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build Image
-        run: docker build -t teuzmat/aula15-devops:1.0 .
+        run: docker build -t teuzmat/aula15-devops:1.0.${{ github.run_number }} .
 
       - name: Push Image
-        run: docker push teuzmat/aula15-devops:1.0
+        run: docker push teuzmat/aula15-devops:1.0.${{ github.run_number }}
